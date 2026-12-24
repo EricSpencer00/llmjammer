@@ -17,7 +17,7 @@ If you don't have [pip](https://pip.pypa.io) installed, this [Python installatio
 LLMJammer requires:
 
 - Python 3.10 or higher
-- Git (for Git hook integration)
+- Git (only for the git filter)
 
 ## From Sources
 
@@ -56,11 +56,7 @@ cd your-project
 llmjammer init
 ```
 
-This will:
-
-1. Create a default configuration file (`.jamconfig`)
-2. Offer to install Git hooks for automatic obfuscation/deobfuscation
-3. Offer to set up a GitHub Action for CI/CD integration
+This writes a default `.jamconfig`. See [Usage](usage.md) for what to do next.
 
 ## Verifying Installation
 

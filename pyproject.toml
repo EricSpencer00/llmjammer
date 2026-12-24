@@ -1,7 +1,7 @@
 [project]
 name = "llmjammer"
-version = "0.0.2"
-description = "A code obfuscator to confuse LLMs"
+version = "0.1.0"
+description = "Obfuscate Python without changing what it does"
 readme = "README.md"
 authors = [
   {name = "Eric Spencer", email = "espencer2@luc.edu"}
@@ -17,12 +17,13 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
 ]
 license = {text = "MIT"}
 dependencies = [
-  "typer>=0.9.0",
-  "rich>=13.4.2",
-  "ast-comments>=1.0.1",
+  "typer>=0.12.4",
 ]
 requires-python = ">= 3.10"
 
@@ -37,7 +38,7 @@ test = [
 
 [project.urls]
 bugs = "https://github.com/EricSpencer00/llmjammer/issues"
-changelog = "https://github.com/EricSpencer00/llmjammer/blob/master/changelog.md"
+changelog = "https://github.com/EricSpencer00/llmjammer/blob/main/HISTORY.md"
 homepage = "https://github.com/EricSpencer00/llmjammer"
 
 [tool.setuptools]
@@ -62,6 +63,10 @@ rules.TY029 = "ignore"  # Ignore invalid-return-type in tests.
 
 [tool.ruff]
 line-length = 120
+extend-exclude = ["tests/corpus"]  # deliberately odd code
+
+[tool.ruff.lint.per-file-ignores]
+"src/llmjammer/cli.py" = ["UP007", "UP045"]  # typer reads these annotations at run time
 
 [tool.ruff.lint]
 select = [
